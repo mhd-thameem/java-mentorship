@@ -60,15 +60,17 @@ class Account{
         int choice1,choice2 = 0;
         do{
             System.out.println("========== ATM SYSTEM ==========");
-            System.out.println("1. Select Account\n2. Display All Accounts\n3. Exit");
+            System.out.println("1. Select Account\n2. Display All Accounts\n3.Search Account\n4. Exit");
             System.out.print("Enter Your Choice:");
             choice1 = sc.nextInt();
+            sc.nextLine();
             BankAccount a = null;
             int ch;
             switch(choice1){
                 case 1:
                     System.out.println("Select Account:\n1. Azeem\n2. Kareem\n3. Rahim");
                     ch=sc.nextInt();
+                    sc.nextLine();
                     if(ch>0 && ch<4){
                         a=accounts[ch-1];
                     }else{
@@ -78,6 +80,7 @@ class Account{
                 System.out.println("1. Check Balance\n2. Deposit\n3. Withdraw\n4. Account Details\n5. Transaction History\n6. Back to Main Menu");
                 System.out.print("Enter Your Choice:");
                 choice2 = sc.nextInt();
+                sc.nextLine();
                 switch(choice2){
                     case 1:
                         System.out.println("You Remaining Balance:"+a.getBalance());
@@ -114,6 +117,22 @@ class Account{
                     }
                     break;
                 case 3:
+                    System.out.println("Enter Account Holder's Name:");
+                    String s=sc.nextLine();
+                    BankAccount c=null;
+                    for(BankAccount b:accounts){
+                        if(b.getName().equalsIgnoreCase(s)){
+                            c=b;
+                            break;
+                        }
+                    }
+                    if(c!=null){
+                        c.displayDetails();
+                    }else{
+                        System.out.println("Account Not Found");
+                    }
+                    break;
+                case 4:
                     System.out.println("Thank You for Using ATM");
                     break;
                 default:   
@@ -121,7 +140,7 @@ class Account{
                     break;
             }
             
-        }while(choice1!=3);
+        }while(choice1!=4);
         sc.close();
     }
 }
