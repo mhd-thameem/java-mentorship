@@ -51,12 +51,69 @@ class BankAccount {
     }
 }
 class Account{
+    
+    static void displayAllAccounts(ArrayList<BankAccount>accounts){
+        System.out.println("========== ATM SYSTEM ==========");
+        for(BankAccount b:accounts){
+            System.out.println(b.getName()+"-"+b.getBalance());
+        }
+    }
+    static void searchAccount(ArrayList<BankAccount>accounts,String s){
+        BankAccount c=null;
+        for(BankAccount b:accounts){
+            if(b.getName().equalsIgnoreCase(s)){
+                c=b;
+                break;
+            }
+        }
+        if(c!=null){
+            c.displayDetails();
+        }else{
+            System.out.println("Account Not Found");
+        }
+    }
+    static void createAccount(ArrayList<BankAccount>accounts,String n,int d){
+        if(d<=0){
+            System.out.println("Deposit Should be Positive");
+        }else{
+            accounts.add(new BankAccount(n,d));
+        }
+    }
+    static BankAccount selectAccount(ArrayList<BankAccount>accounts,Scanner sc){
+        System.out.println("Select Account:");
+        int count=1;
+        for(BankAccount l:accounts){
+            System.out.println(count+"."+l.getName());
+            count++;
+        }
+        count=1;
+        int ch=sc.nextInt();
+        if(ch>0 && ch<=accounts.size()){
+            return accounts.get(ch-1);
+        }else{
+            System.out.println("Invalid Choice!");
+        }
+        return null;    
+    }
+    static void removeAccount(ArrayList<BankAccount>accounts,String m){
+        boolean Found=false;
+        for(int i=0;i<accounts.size();i++){
+            if(accounts.get(i).getName().equalsIgnoreCase(m)){
+                accounts.remove(i);
+                Found=true;
+                break;
+            }
+        }
+        if(!Found){
+            System.out.println("Account Doesn't Exist!");
+        }
+    }
     public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
         ArrayList<BankAccount>accounts=new ArrayList<>();
         accounts.add(new BankAccount("Azeem",30000));
         accounts.add(new BankAccount("Kareem",15000));
         accounts.add(new BankAccount("Rahim",8000));
-        Scanner sc=new Scanner(System.in);
         int choice1,choice2 = 0;
         do{
             System.out.println("========== ATM SYSTEM ==========");
@@ -65,104 +122,67 @@ class Account{
             choice1 = sc.nextInt();
             sc.nextLine();
             BankAccount a = null;
-            int ch;
             switch(choice1){
                 case 1:
-                    System.out.println("Select Account:");
-                    int count=1;
-                    for(BankAccount l:accounts){
-                        System.out.println(count+"."+l.getName());
-                        count++;
+                    if(accounts.size()==0){
+                        System.out.println("Account Count is Zero");
+                        break;
                     }
-                    count=1;
-                    ch=sc.nextInt();
-                    sc.nextLine();
-                    if(ch>0 && ch<=accounts.size()){
-                        a=accounts.get(ch-1);
-                    }else{
-                        System.out.println("Invalid Choice!");
-                    }
+                    
+                    a=selectAccount(accounts,sc);
                     while(a!=null && choice2!=6){
-                System.out.println("1. Check Balance\n2. Deposit\n3. Withdraw\n4. Account Details\n5. Transaction History\n6. Back to Main Menu");
-                System.out.print("Enter Your Choice:");
-                choice2 = sc.nextInt();
-                sc.nextLine();
-                switch(choice2){
-                    case 1:
-                        System.out.println("You Remaining Balance:"+a.getBalance());
-                        break;
-                    case 2:
-                        System.out.print("Enter the Amount to Deposit:");
-                        int x =sc.nextInt();
-                        a.deposit(x);
-                        break;
-                    case 3:
-                        System.out.print("Enter the Amount to Withdraw:");
-                        int withdraw =sc.nextInt();
-                        a.withdraw(withdraw);
-                        break;
-                    case 4:
-                        a.displayDetails();
-                        break;
-                    case 5:
-                        a.displayHistory();
-                        break;
-                    case 6:
-                        System.out.println("Going to Main Menu");
-                        break;
-                    default:
-                        System.out.println("Enter Valid Choice");
-                        break;
-                }
-            }choice2=0;
+                        System.out.println("1. Check Balance\n2. Deposit\n3. Withdraw\n4. Account Details\n5. Transaction History\n6. Back to Main Menu");
+                        System.out.print("Enter Your Choice:");
+                        choice2 = sc.nextInt();
+                        sc.nextLine();
+                        switch(choice2){
+                            case 1:
+                                System.out.println("You Remaining Balance:"+a.getBalance());
+                                break;
+                            case 2:
+                                System.out.print("Enter the Amount to Deposit:");
+                                int x =sc.nextInt();
+                                a.deposit(x);
+                                break;
+                            case 3:
+                                System.out.print("Enter the Amount to Withdraw:");
+                                int withdraw =sc.nextInt();
+                                a.withdraw(withdraw);
+                                break;
+                            case 4:
+                                a.displayDetails();
+                                break;
+                            case 5:
+                                a.displayHistory();
+                                break;
+                            case 6:
+                                System.out.println("Going to Main Menu");
+                                break;
+                            default:
+                                System.out.println("Enter Valid Choice");
+                                break;
+                        }
+                    }choice2=0;
                     break;
                 case 2:
-                    System.out.println("========== ATM SYSTEM ==========");
-                    for(BankAccount b:accounts){
-                        System.out.println(b.getName()+"-"+b.getBalance());
-                    }
+                    displayAllAccounts(accounts);
                     break;
                 case 3:
                     System.out.println("Enter Account Holder's Name:");
                     String s=sc.nextLine();
-                    BankAccount c=null;
-                    for(BankAccount b:accounts){
-                        if(b.getName().equalsIgnoreCase(s)){
-                            c=b;
-                            break;
-                        }
-                    }
-                    if(c!=null){
-                        c.displayDetails();
-                    }else{
-                        System.out.println("Account Not Found");
-                    }
+                    searchAccount(accounts,s);
                     break;
                 case 4:
                     System.out.println("Enter Account Holder's Name:");
                     String n=sc.nextLine();
                     System.out.println("Enter Deposit Amount:");
                     int d=sc.nextInt();
-                    if(d<=0){
-                        System.out.println("Deposit Should be Positive");
-                    }else{
-                        accounts.add(new BankAccount(n,d));
-                    }
+                    createAccount(accounts,n,d);
                     break;
                 case 5:
                     System.out.println("Enter Account Holder's Name:");
                     String m=sc.nextLine();
-                    boolean Found=false;
-                    for(int i=0;i<accounts.size();i++){
-                        if(accounts.get(i).getName().equalsIgnoreCase(m)){
-                            accounts.remove(i);
-                            Found=true;
-                            break;
-                        }
-                    }
-                    if(!Found){
-                        System.out.println("Account Doesn't Exist!");
-                    }
+                    removeAccount(accounts,m);
                     break;
                 case 6:
                     System.out.println("Thank You for Using ATM");
