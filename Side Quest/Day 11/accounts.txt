@@ -1,0 +1,3 @@
+Azeem,29500
+Kareem,15000
+Rahim,8000
